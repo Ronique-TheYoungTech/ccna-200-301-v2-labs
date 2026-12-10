@@ -126,3 +126,40 @@ FastEthernet0/1 is up, line protocol is up (connected)
      0 babbles, 0 late collision, 0 deferred
      0 lost carrier, 0 no carrier
      0 output buffer failures, 0 output buffers swapped out
+
+=====================================================================
+[R4] Attempt to clear interface counters before fault injection
+     (OBSERVED)  Screenshot: ex01-05-pt-limitation-no-clear-counters.png
+     (cropped to the CLI window and OS clock: 12:35 PM, 12/10/2026)
+=====================================================================
+Switch1#clear?
+clear
+Switch1#clear counters ?
+% Unrecognized command
+Switch1#config t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch1(config)#clear ?
+% Unrecognized command
+Switch1(config)#exit
+Switch1#
+%SYS-5-CONFIG_I: Configured from console by console
+
+Switch1#clear counter fa0/1
+               ^
+% Invalid input detected at '^' marker.
+
+Switch1#clear ?
+  aaa                Clear AAA values
+  access-list        Clear access list statistical information
+  arp-cache          Clear the entire ARP cache
+  cdp                Reset cdp information
+  ip                 IP
+  mac                MAC configuration
+  mac-address-table  MAC forwarding table
+  port-security      Clear secure addresses from MAC table
+  vtp                Clear VTP items
+Switch1#clear
+
+Result: "counters" is not an available option of "clear" on this
+Packet Tracer 2960. Counters cannot be reset; the fault-injection
+analysis uses the delta from the baseline (10 interface resets).

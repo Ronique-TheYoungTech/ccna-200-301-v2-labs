@@ -150,6 +150,8 @@ These are what the outstanding captures should show if repeated:
 | Issue | Detail | Workaround |
 |---|---|---|
 | `show running-config interface fastEthernet 0/1` rejected | Packet Tracer did not accept the interface-scoped running-config command. This form is supported on real Cisco IOS. | Used `show running-config` and inspected Fa0/1 manually |
+| `clear counters` unavailable | `clear ?` on the Packet Tracer 2960 lists aaa, access-list, arp-cache, cdp, ip, mac, mac-address-table, port-security and vtp, but no `counters` option. `clear counters` is standard on a real Catalyst 2960. Evidence: [`ex01-05`](evidence/exercise-01-interface-states/screenshots/ex01-05-pt-limitation-no-clear-counters.png), `cli-output.txt` R4. | Compare counters against the baseline instead (10 interface resets before fault injection) |
+| `clear ?` rejected in global config mode | Expected IOS behavior, not a simulator limitation: `clear` is a privileged EXEC command (real IOS accepts it in config mode only with the `do` prefix) | Run from `Switch1#` |
 | Output transcribed | Observed output above was transcribed from the session, not exported from the terminal | Capture terminal text and screenshots on the next run |
 
 ### Outstanding
