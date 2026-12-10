@@ -26,3 +26,12 @@ no shutdown
 end
 
 ! Resulting interface state: no "shutdown" under FastEthernet0/1 (default enabled).
+
+! ===== Re-run, 2026-12-10 =====
+! Configuration change made at the start of the re-run:
+enable
+configure terminal
+hostname Switch1
+end
+show interface status
+show interfaces fa0/1

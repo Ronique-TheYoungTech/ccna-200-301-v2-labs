@@ -41,3 +41,88 @@ FastEthernet0/1, changed state to up
 [5] Post-recovery verification
 =====================================================================
 OUTPUT NOT RECORDED - outstanding.
+
+
+#####################################################################
+RE-RUN - 2026-12-10 (Windows clock in screenshots: 12:29 PM, 12/10/2026)
+Source: transcribed from screenshots ex01-03 and ex01-04 (Packet Tracer
+CLI window). All output below was OBSERVED in this re-run.
+#####################################################################
+
+=====================================================================
+[R1] Hostname change made at the start of the re-run   (OBSERVED)
+=====================================================================
+Switch>EN
+Switch#config t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname Switch1
+Switch1(config)#END
+Switch1#
+%SYS-5-CONFIG_I: Configured from console by console
+
+=====================================================================
+[R2] Baseline: show interface status   (OBSERVED)
+     Screenshot: ex01-03-baseline-show-interfaces-status.png
+     Sim timer in screenshot: 48:48:00
+=====================================================================
+Switch1#show interface status
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1                        connected    1          auto    auto  10/100BaseTX
+Fa0/2                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/3                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/4                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/5                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/6                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/7                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/8                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/9                        notconnect   1          auto    auto  10/100BaseTX
+Fa0/10                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/11                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/12                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/13                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/14                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/15                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/16                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/17                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/18                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/19                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/20                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/21                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/22                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/23                       notconnect   1          auto    auto  10/100BaseTX
+Fa0/24                       notconnect   1          auto    auto  10/100BaseTX
+Gig0/1                       notconnect   1          auto    auto  10/100BaseTX
+Gig0/2                       notconnect   1          auto    auto  10/100BaseTX
+
+=====================================================================
+[R3] Baseline: show interfaces fa0/1   (OBSERVED)
+     Screenshot: ex01-04-baseline-show-interfaces-fa01.png
+     Sim timer in screenshot: 48:47:36
+=====================================================================
+Switch1#show interfaces fa0/1
+FastEthernet0/1 is up, line protocol is up (connected)
+  Hardware is Lance, address is 00e0.f992.d501 (bia 00e0.f992.d501)
+ BW 100000 Kbit, DLY 1000 usec,
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 100Mb/s
+  input flow-control is off, output flow-control is off
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input 00:00:08, output 00:00:05, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue :0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     956 packets input, 193351 bytes, 0 no buffer
+     Received 956 broadcasts, 0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     0 watchdog, 0 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     2357 packets output, 263570 bytes, 0 underruns
+     0 output errors, 0 collisions, 10 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out

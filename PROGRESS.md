@@ -15,8 +15,8 @@ Legend: ✅ Complete · 🟡 In progress · ⚪ Not started · ⛔ Blocked
 | Conceptual assessment | ✅ Complete | Theory reviewed before practical work began |
 | Exercise 1 — Interface states (administrative shutdown and recovery) | ✅ Complete | Packet Tracer, 2960 + PC. See [lab guide](objectives/1.1-interface-and-cable-troubleshooting/lab-guide.md#exercise-1--interface-states) |
 | Exercise 1 — Packet Tracer lab file | ✅ Added | [`resources/CCNA-1.1-Interface-Troubleshooting.pkt`](objectives/1.1-interface-and-cable-troubleshooting/resources/CCNA-1.1-Interface-Troubleshooting.pkt) |
-| Exercise 1 — Screenshot evidence | 🟡 In progress | Topology screenshots added: switch port amber, then both ends green (no OS clock in either). Still needed: baseline CLI, shutdown state, recovery state, all with OS clock visible |
-| Exercise 1 — Baseline output capture (`show interfaces status`, pre-fault `show interfaces fa0/1`) | ⚪ Outstanding | Commands were run; output was not recorded |
+| Exercise 1 — Screenshot evidence | 🟡 In progress | Topology screenshots added: switch port amber, then both ends green (no OS clock in either). Baseline CLI screenshots added with OS clock (ex01-03, ex01-04). Still needed: shutdown state, recovery state, all with OS clock visible |
+| Exercise 1 — Baseline output capture (`show interfaces status`, pre-fault `show interfaces fa0/1`) | ✅ Complete | Captured in re-run 2026-12-10 with OS clock visible; up/up, full duplex, 100 Mb/s, no errors |
 | Exercise 1 — Post-recovery verification output | ⚪ Outstanding | Recovery syslog messages recorded; a post-recovery `show interfaces fa0/1` was not recorded |
 | Physical-layer fault isolation (down/down causes) | ⚪ Not started | Known-good cable / device / port substitution tests discussed, **not performed** |
 | Remaining 1.1 topics (collisions, errors, duplex, speed, distance, signal levels, pin-out, cable types, fiber) | ⚪ Not started | Exercises will be defined as they are performed |

@@ -55,7 +55,18 @@ show running-config
 
 The interface-scoped form `show running-config interface fastEthernet 0/1` was attempted first and **rejected by Packet Tracer**. Full `show running-config` was used instead and the Fa0/1 section was inspected manually. *(See Limitations.)*
 
-**Observed output:** not recorded. The baseline commands were run, but their output was not saved. → Outstanding.
+**Observed output (original session):** not recorded.
+
+**Observed output (re-run, 2026-12-10, Windows clock 12:29 PM visible):** see [`cli-output.txt`](evidence/exercise-01-interface-states/cli-output.txt) sections R1–R3 and screenshots [`ex01-03`](evidence/exercise-01-interface-states/screenshots/ex01-03-baseline-show-interfaces-status.png) and [`ex01-04`](evidence/exercise-01-interface-states/screenshots/ex01-04-baseline-show-interfaces-fa01.png).
+
+- **Configuration change:** at the start of the re-run the hostname was changed from `Switch` to `Switch1` (`hostname Switch1`). Earlier screenshots labeled "Switch1" show Packet Tracer's device display name, not the IOS hostname.
+- `show interface status`: Fa0/1 `connected`, VLAN 1; all other ports `notconnect`.
+- `show interfaces fa0/1`: `FastEthernet0/1 is up, line protocol is up (connected)`, **Full-duplex, 100Mb/s**, 0 input errors, 0 CRC, 0 collisions, 0 late collisions.
+- Counters show **10 interface resets** with `Last clearing of "show interface" counters never`. These resets come from earlier activity (the original session's shutdown/recovery and link transitions), not from the re-run's fault injection.
+
+**Interpretation:** this is a clean baseline. The port is up/up at full duplex, 100 Mb/s, with no error or collision counters, which is the reference state for comparison with later duplex, error, and collision exercises.
+
+**Limitation:** in Packet Tracer, `show interface status` displays `auto / auto` in the Duplex/Speed columns even while connected. Real IOS displays the negotiated result (for example `a-full` / `a-100`). The negotiated values were confirmed from `show interfaces fa0/1`.
 
 #### Step 2 — Fault injection: administrative shutdown (executed)
 
@@ -143,7 +154,7 @@ These are what the outstanding captures should show if repeated:
 
 ### Outstanding
 
-- [ ] Capture baseline output: `show interfaces status`, `show interfaces fa0/1`
+- [x] Capture baseline output: `show interfaces status`, `show interfaces fa0/1` (re-run, 2026-12-10)
 - [ ] Capture `show interfaces status` while Fa0/1 is shut down
 - [ ] Capture post-recovery `show interfaces fa0/1` and `show interfaces status`
 - [ ] Add Packet Tracer screenshots to [`evidence/exercise-01-interface-states/screenshots/`](evidence/exercise-01-interface-states/screenshots/)
