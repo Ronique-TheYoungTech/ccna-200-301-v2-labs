@@ -153,14 +153,6 @@ end
 
 ---
 
-## Optional segment: readability and CAINO (30–45 s)
-
-Place it after section 9 or use it as a short standalone clip. Keep the wording factual: CAINO is in development, so present readability as a **design goal**, not a shipped feature.
-
-> If you've ever tried to follow a Packet Tracer video and couldn't read the console, that's not your eyes. The CLI text is tiny on a recording, which is why I'm zooming in throughout. It's one of the things I'm designing into CAINO, the network simulator I'm building: a CLI that's readable on video and on a phone from the start.
-
----
-
 ## Recording notes
 
 *(Fill in after recording.)*
