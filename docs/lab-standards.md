@@ -17,7 +17,7 @@ Each objective folder (`objectives/<number>-<short-name>/`) builds toward:
 | 7 | Screenshots and supporting evidence | `evidence/exercise-NN-<name>/` |
 | 8 | Technical explanations and findings | `troubleshooting-notes.md` |
 | 9 | Final lab report | `incident-report.md` |
-| 10 | Video demonstration script | `video-script.md` |
+| 10 | Video demonstration | Linked from the objective README (published on YouTube) |
 
 Deliverables are filled in as the work is actually performed. A file may exist as a placeholder, but it must say so.
 

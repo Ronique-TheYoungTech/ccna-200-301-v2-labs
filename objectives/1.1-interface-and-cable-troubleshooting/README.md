@@ -29,7 +29,6 @@ On completing this objective I should be able to:
 | [lab-guide.md](lab-guide.md) | Exercise procedures, observed output, interpretation |
 | [troubleshooting-notes.md](troubleshooting-notes.md) | Interface-state reference and fault-isolation method |
 | [incident-report.md](incident-report.md) | Final report — not yet written |
-| [video-script.md](video-script.md) | Demonstration script: Exercise 1 segment written (OBS) |
 | [configurations/](configurations/) | Commands applied, per exercise |
 | [evidence/](evidence/) | CLI captures and screenshots, per exercise |
 | [resources/](resources/) | Lab files and reference material, including the Packet Tracer topology [`CCNA-1.1-Interface-Troubleshooting.pkt`](resources/CCNA-1.1-Interface-Troubleshooting.pkt) |

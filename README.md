@@ -54,7 +54,6 @@ ccna-200-301-v2-labs/
     │   ├── lab-guide.md            # Lab instructions, exercise by exercise
     │   ├── troubleshooting-notes.md
     │   ├── incident-report.md      # Final lab report (written when objective completes)
-    │   ├── video-script.md         # Demonstration script (written when objective completes)
     │   ├── configurations/         # Commands and configs applied
     │   ├── evidence/               # CLI captures and screenshots, per exercise
     │   └── resources/
