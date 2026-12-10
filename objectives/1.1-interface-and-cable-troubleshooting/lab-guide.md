@@ -131,9 +131,19 @@ changed state to up
 FastEthernet0/1, changed state to up
 ```
 
+**Observed (re-run, 2026-12-10, OS clock 12:56 PM):** see `cli-output.txt` R7 and screenshot [`ex01-08`](evidence/exercise-01-interface-states/screenshots/ex01-08-recovery-syslog-and-status-connected.png). The syslog messages match the original session: `%LINK-5-CHANGED … up`, then `%LINEPROTO-5-UPDOWN … up`. The physical layer comes up before line protocol.
+
 #### Step 5 — Post-recovery verification
 
-**Not recorded.** The recovery syslog messages were observed, but a post-recovery `show interfaces fa0/1` / `show interfaces status` capture was not saved. → Outstanding.
+**Original session:** not recorded.
+
+**Re-run, 2026-12-10 (OS clock 12:56 PM):** see `cli-output.txt` R7–R8 and screenshots [`ex01-08`](evidence/exercise-01-interface-states/screenshots/ex01-08-recovery-syslog-and-status-connected.png) and [`ex01-09`](evidence/exercise-01-interface-states/screenshots/ex01-09-recovery-show-interfaces-up.png).
+
+- `show interface status`: Fa0/1 shows **`connected`**, VLAN 1.
+- `show interface fa0/1`: **`up, line protocol is up (connected)`**, Full-duplex, 100Mb/s.
+- The PC0 end of the link is green. The switch end is hidden behind the CLI window in these screenshots.
+
+**Still outstanding:** the counters section of the post-recovery `show interface fa0/1`, including `interface resets`. It was not captured while the port was shut down, so the reset delta is measured across the full shutdown + recovery cycle against the baseline of 10.
 
 ### Expected output (reference — not observed in this lab)
 
@@ -169,8 +179,9 @@ These are what the outstanding captures should show if repeated:
 ### Outstanding
 
 - [x] Capture baseline output: `show interfaces status`, `show interfaces fa0/1` (re-run, 2026-12-10)
-- [ ] Capture `show interfaces status` while Fa0/1 is shut down
-- [ ] Capture post-recovery `show interfaces fa0/1` and `show interfaces status`
+- [x] Capture `show interfaces status` while Fa0/1 is shut down (re-run)
+- [x] Capture post-recovery `show interfaces fa0/1` and `show interfaces status` (re-run; counters section still outstanding)
+- [ ] Capture post-recovery `interface resets` counter (delta vs. baseline 10)
 - [ ] Add Packet Tracer screenshots to [`evidence/exercise-01-interface-states/screenshots/`](evidence/exercise-01-interface-states/screenshots/)
 
 Configuration applied: [`configurations/exercise-01-interface-states.txt`](configurations/exercise-01-interface-states.txt)
