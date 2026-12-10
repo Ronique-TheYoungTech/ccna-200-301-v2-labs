@@ -100,6 +100,18 @@ FastEthernet0/1 is administratively down,
 line protocol is down (disabled)
 ```
 
+**Observed (re-run, 2026-12-10, OS clock 12:37–12:38 PM):** see `cli-output.txt` R5–R6 and screenshots [`ex01-06`](evidence/exercise-01-interface-states/screenshots/ex01-06-shutdown-syslog-and-status-disabled.png) and [`ex01-07`](evidence/exercise-01-interface-states/screenshots/ex01-07-shutdown-show-interfaces-admin-down.png).
+
+- The syslog messages match the original session: `%LINK-5-CHANGED … administratively down`, then `%LINEPROTO-5-UPDOWN … down`.
+- `show interface status`: Fa0/1 shows **`disabled`**.
+- `show interface fa0/1`: `administratively down, line protocol is down (disabled)`.
+- The topology shows a red link indicator at the PC0 end.
+
+**Observations to verify:**
+- **Counters appear static.** Packets input/output (956 / 2357) and `Last input 00:00:08, output 00:00:05` are identical to the baseline taken about 9 minutes earlier (sim timer 48:47 → 48:57). On a real switch, an up access port sends STP BPDUs every 2 s, so output packets would increase. This suggests Packet Tracer does not update these counters realistically, which matters for any later exercise that relies on error or collision counters.
+- **Duplex/speed while shut down:** the output still shows `Full-duplex, 100Mb/s`. A real 2960 typically reports `Auto-duplex, Auto-speed` for an administratively down port, since no link is negotiated. This is likely a Packet Tracer display difference.
+- The `interface resets` line is below the `--More--` prompt and has not yet been captured, so the reset delta from the baseline (10) is still outstanding.
+
 #### Step 4 — Recovery (executed)
 
 ```text
