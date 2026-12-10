@@ -6,7 +6,7 @@ Exercises are added here as they are performed. Evidence categories follow [docs
 
 ## Exercise 1 — Interface States
 
-**Status:** ✅ Complete (simulated) — evidence gaps listed under *Outstanding*
+**Status:** ✅ Complete (simulated), with evidence captured in the 2026-12-10 re-run
 
 ### Objective
 
@@ -62,7 +62,7 @@ The interface-scoped form `show running-config interface fastEthernet 0/1` was a
 - **Configuration change:** at the start of the re-run the hostname was changed from `Switch` to `Switch1` (`hostname Switch1`). Earlier screenshots labeled "Switch1" show Packet Tracer's device display name, not the IOS hostname.
 - `show interface status`: Fa0/1 `connected`, VLAN 1; all other ports `notconnect`.
 - `show interfaces fa0/1`: `FastEthernet0/1 is up, line protocol is up (connected)`, **Full-duplex, 100Mb/s**, 0 input errors, 0 CRC, 0 collisions, 0 late collisions.
-- Counters show **10 interface resets** with `Last clearing of "show interface" counters never`. These resets come from earlier activity (the original session's shutdown/recovery and link transitions), not from the re-run's fault injection.
+- Counters show **10 interface resets** with `Last clearing of "show interface" counters never`. *(Correction: this note originally attributed the 10 resets to the original session's shutdown/recovery. Step 5 showed that a full shutdown/recovery cycle leaves the count at 10, so that attribution is unsupported. The origin of the value is unknown and is most likely a static Packet Tracer value.)*
 
 **Interpretation:** this is a clean baseline. The port is up/up at full duplex, 100 Mb/s, with no error or collision counters, which is the reference state for comparison with later duplex, error, and collision exercises.
 
@@ -143,7 +143,11 @@ FastEthernet0/1, changed state to up
 - `show interface fa0/1`: **`up, line protocol is up (connected)`**, Full-duplex, 100Mb/s.
 - The PC0 end of the link is green. The switch end is hidden behind the CLI window in these screenshots.
 
-**Still outstanding:** the counters section of the post-recovery `show interface fa0/1`, including `interface resets`. It was not captured while the port was shut down, so the reset delta is measured across the full shutdown + recovery cycle against the baseline of 10.
+**Post-recovery counters (re-run, OS clock 12:58 PM):** see `cli-output.txt` R9 and screenshot [`ex01-10`](evidence/exercise-01-interface-states/screenshots/ex01-10-recovery-counters-unchanged.png). The shutdown-state counters were not captured (they were below `--More--`), so the comparison spans the full shutdown + recovery cycle.
+
+**Finding: interface counters do not update in this Packet Tracer lab.** After a full shutdown/recovery cycle and about 30 minutes of simulation time (sim timer 48:47 → 49:17), every counter is identical to the baseline: 956 packets input, 2357 output, 0 errors, **10 interface resets**, and `Last input 00:00:08, output 00:00:05`. On real IOS, an up access port continuously transmits STP BPDUs (so output packets increase), and a shutdown/no shutdown cycle normally increments interface resets.
+
+**Implication for Objective 1.1:** duplex mismatch, CRC errors, collisions, and late collisions are diagnosed from these counters. Before those exercises are planned in Packet Tracer, a test is needed to establish whether Packet Tracer reflects them at all (for example, a deliberate duplex mismatch). If it does not, those exercises require a different platform (for example Cisco CML or physical hardware).
 
 ### Expected output (reference — not observed in this lab)
 
@@ -181,8 +185,8 @@ These are what the outstanding captures should show if repeated:
 - [x] Capture baseline output: `show interfaces status`, `show interfaces fa0/1` (re-run, 2026-12-10)
 - [x] Capture `show interfaces status` while Fa0/1 is shut down (re-run)
 - [x] Capture post-recovery `show interfaces fa0/1` and `show interfaces status` (re-run; counters section still outstanding)
-- [ ] Capture post-recovery `interface resets` counter (delta vs. baseline 10)
-- [ ] Add Packet Tracer screenshots to [`evidence/exercise-01-interface-states/screenshots/`](evidence/exercise-01-interface-states/screenshots/)
+- [x] Capture post-recovery `interface resets` counter (re-run; delta = 0, counters static)
+- [x] Add Packet Tracer screenshots (ex01-01 to ex01-10) to [`evidence/exercise-01-interface-states/screenshots/`](evidence/exercise-01-interface-states/screenshots/)
 
 Configuration applied: [`configurations/exercise-01-interface-states.txt`](configurations/exercise-01-interface-states.txt)
 CLI evidence: [`evidence/exercise-01-interface-states/cli-output.txt`](evidence/exercise-01-interface-states/cli-output.txt)
