@@ -34,6 +34,9 @@ A straight-through cable is the correct type for a host-to-switch link (unlike d
 | Platform | Cisco Packet Tracer — **simulated** |
 | Switch model | Cisco 2960 |
 | Host OS | Windows |
+| Lab file | [`resources/CCNA-1.1-Interface-Troubleshooting.pkt`](resources/CCNA-1.1-Interface-Troubleshooting.pkt) |
+
+The `.pkt` file is the Packet Tracer topology used for this objective. The interface state it was saved in (shut down or restored) has not been checked and is not documented here. Open it in Packet Tracer to reproduce the exercise.
 
 ### Procedure
 

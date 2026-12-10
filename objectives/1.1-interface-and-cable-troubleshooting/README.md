@@ -32,4 +32,4 @@ On completing this objective I should be able to:
 | [video-script.md](video-script.md) | Demonstration script — not yet written |
 | [configurations/](configurations/) | Commands applied, per exercise |
 | [evidence/](evidence/) | CLI captures and screenshots, per exercise |
-| [resources/](resources/) | Reference material |
+| [resources/](resources/) | Lab files and reference material, including the Packet Tracer topology [`CCNA-1.1-Interface-Troubleshooting.pkt`](resources/CCNA-1.1-Interface-Troubleshooting.pkt) |
