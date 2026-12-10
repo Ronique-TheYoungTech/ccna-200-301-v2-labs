@@ -1,0 +1,43 @@
+Objective 1.1 - Exercise 1: Interface States
+Environment: Cisco Packet Tracer (simulated), Cisco 2960, PC0 on Fa0/1
+Source: transcribed from the lab session. Line breaks within messages were
+added for readability; on the device each message is a single line.
+Only output that was actually observed is recorded here.
+
+=====================================================================
+[1] Baseline: show interfaces status / show interfaces fastEthernet 0/1
+    / show running-config
+=====================================================================
+OUTPUT NOT RECORDED - commands were executed, output was not saved.
+
+Note: "show running-config interface fastEthernet 0/1" was rejected by
+Packet Tracer; "show running-config" was used instead.
+
+=====================================================================
+[2] After: interface fastEthernet 0/1 / shutdown   (OBSERVED)
+=====================================================================
+%LINK-5-CHANGED: Interface FastEthernet0/1,
+changed state to administratively down
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface
+FastEthernet0/1, changed state to down
+
+=====================================================================
+[3] show interfaces fa0/1   (OBSERVED - first line)
+=====================================================================
+FastEthernet0/1 is administratively down,
+line protocol is down (disabled)
+
+=====================================================================
+[4] After: interface fa0/1 / no shutdown   (OBSERVED)
+=====================================================================
+%LINK-5-CHANGED: Interface FastEthernet0/1,
+changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface
+FastEthernet0/1, changed state to up
+
+=====================================================================
+[5] Post-recovery verification
+=====================================================================
+OUTPUT NOT RECORDED - outstanding.

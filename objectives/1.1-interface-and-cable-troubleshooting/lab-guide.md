@@ -1,0 +1,145 @@
+# Objective 1.1 — Lab Guide
+
+Exercises are added here as they are performed. Evidence categories follow [docs/evidence-standards.md](../../docs/evidence-standards.md).
+
+---
+
+## Exercise 1 — Interface States
+
+**Status:** ✅ Complete (simulated) — evidence gaps listed under *Outstanding*
+
+### Objective
+
+Show the difference between an operational interface and an administratively disabled one, by deliberately disabling a switch port, verifying its state, and restoring it.
+
+### Topology
+
+```text
++-------+  Fa0               Fa0/1  +---------------+
+|  PC0  |---------------------------|  Switch (2960) |
++-------+  Copper straight-through  +---------------+
+```
+
+| Device | Interface | Connects to | Cable |
+|---|---|---|---|
+| PC0 | FastEthernet0 | Switch Fa0/1 | Copper straight-through |
+| Switch (Cisco 2960) | FastEthernet0/1 | PC0 Fa0 | Copper straight-through |
+
+A straight-through cable is the correct type for a host-to-switch link (unlike devices: the PC transmits on pins 1/2 and the switch receives on 1/2).
+
+### Environment
+
+| Item | Value |
+|---|---|
+| Platform | Cisco Packet Tracer — **simulated** |
+| Switch model | Cisco 2960 |
+| Host OS | Windows |
+
+### Procedure
+
+#### Step 1 — Baseline (executed)
+
+```text
+enable
+show interfaces status
+show interfaces fastEthernet 0/1
+show running-config
+```
+
+The interface-scoped form `show running-config interface fastEthernet 0/1` was attempted first and **rejected by Packet Tracer**. Full `show running-config` was used instead and the Fa0/1 section was inspected manually. *(See Limitations.)*
+
+**Observed output:** not recorded. The baseline commands were run, but their output was not saved. → Outstanding.
+
+#### Step 2 — Fault injection: administrative shutdown (executed)
+
+```text
+configure terminal
+interface fastEthernet 0/1
+shutdown
+end
+```
+
+**Observed syslog output** (transcribed; line breaks added for readability):
+
+```text
+%LINK-5-CHANGED: Interface FastEthernet0/1,
+changed state to administratively down
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface
+FastEthernet0/1, changed state to down
+```
+
+#### Step 3 — Verification of fault state (executed)
+
+```text
+show interfaces fa0/1
+```
+
+**Observed output** (first line of the command output; transcribed):
+
+```text
+FastEthernet0/1 is administratively down,
+line protocol is down (disabled)
+```
+
+#### Step 4 — Recovery (executed)
+
+```text
+configure terminal
+interface fa0/1
+no shutdown
+end
+```
+
+**Observed syslog output** (transcribed; line breaks added for readability):
+
+```text
+%LINK-5-CHANGED: Interface FastEthernet0/1,
+changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface
+FastEthernet0/1, changed state to up
+```
+
+#### Step 5 — Post-recovery verification
+
+**Not recorded.** The recovery syslog messages were observed, but a post-recovery `show interfaces fa0/1` / `show interfaces status` capture was not saved. → Outstanding.
+
+### Expected output (reference — not observed in this lab)
+
+These are what the outstanding captures should show if repeated:
+
+| Check | Expected when shut down | Expected after `no shutdown` |
+|---|---|---|
+| `show interfaces fa0/1` (first line) | `FastEthernet0/1 is administratively down, line protocol is down (disabled)` | `FastEthernet0/1 is up, line protocol is up (connected)` |
+| `show interfaces status` — Status column for Fa0/1 | `disabled` | `connected` |
+
+### Interpretation
+
+- **Administratively down / down** means the port was deliberately disabled by configuration (`shutdown`). The switch does not attempt to bring up the physical link, so line protocol is also down. The `(disabled)` suffix confirms the cause is configuration, not a link fault.
+- The syslog messages show the two layers changing separately: `%LINK` reports the physical interface state and `%LINEPROTO` reports the line protocol (data link) state. On shutdown, LINK reports *administratively down* first; on recovery, LINK comes up before LINEPROTO — the physical link must be established before line protocol can come up.
+- **Fix for administratively down:** `no shutdown` on the interface. No cabling or hardware change is needed or indicated.
+- The recovery messages show the link and line protocol returning to up, which is consistent with the cable, PC NIC, and switch port being functional in the simulation.
+
+### What this exercise does **not** demonstrate
+
+- It does **not** reproduce a physical fault. No cable was damaged, removed, or substituted, and no NIC or port failure was simulated.
+- It does **not** test the **down/down** state (interface enabled, no physical link). The possible causes of down/down and the isolation method have been discussed (see [troubleshooting-notes.md](troubleshooting-notes.md)) but **not tested**.
+- It is a Packet Tracer simulation; it is not evidence of behavior on physical hardware.
+
+### Limitations
+
+| Issue | Detail | Workaround |
+|---|---|---|
+| `show running-config interface fastEthernet 0/1` rejected | Packet Tracer did not accept the interface-scoped running-config command. This form is supported on real Cisco IOS. | Used `show running-config` and inspected Fa0/1 manually |
+| Output transcribed | Observed output above was transcribed from the session, not exported from the terminal | Capture terminal text and screenshots on the next run |
+
+### Outstanding
+
+- [ ] Capture baseline output: `show interfaces status`, `show interfaces fa0/1`
+- [ ] Capture `show interfaces status` while Fa0/1 is shut down
+- [ ] Capture post-recovery `show interfaces fa0/1` and `show interfaces status`
+- [ ] Add Packet Tracer screenshots to [`evidence/exercise-01-interface-states/screenshots/`](evidence/exercise-01-interface-states/screenshots/)
+
+Configuration applied: [`configurations/exercise-01-interface-states.txt`](configurations/exercise-01-interface-states.txt)
+CLI evidence: [`evidence/exercise-01-interface-states/cli-output.txt`](evidence/exercise-01-interface-states/cli-output.txt)

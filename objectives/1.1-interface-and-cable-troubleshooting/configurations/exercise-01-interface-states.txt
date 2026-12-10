@@ -1,0 +1,28 @@
+! Objective 1.1 - Exercise 1: Interface States
+! Device: Cisco 2960 (Cisco Packet Tracer - simulated)
+! Interface: FastEthernet0/1 (connected to PC0 FastEthernet0)
+! These are the commands actually executed, in order.
+
+! --- Baseline ---
+enable
+show interfaces status
+show interfaces fastEthernet 0/1
+! "show running-config interface fastEthernet 0/1" was rejected by Packet Tracer
+show running-config
+
+! --- Fault injection: administrative shutdown ---
+configure terminal
+interface fastEthernet 0/1
+shutdown
+end
+
+! --- Verification ---
+show interfaces fa0/1
+
+! --- Recovery ---
+configure terminal
+interface fa0/1
+no shutdown
+end
+
+! Resulting interface state: no "shutdown" under FastEthernet0/1 (default enabled).
