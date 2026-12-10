@@ -23,7 +23,7 @@ Legend: ✅ Complete · 🟡 In progress · ⚪ Not started · ⛔ Blocked
 | Remaining 1.1 topics (collisions, errors, duplex, speed, distance, signal levels, pin-out, cable types, fiber) | ⚪ Not started | Exercises will be defined as they are performed |
 | Troubleshooting notes | 🟡 In progress | Reflects Exercise 1 and the down/down discussion only |
 | Final lab report (`incident-report.md`) | ⚪ Not started | Written when the objective's exercises are complete |
-| Video demonstration script | ⚪ Not started | Written when the objective's exercises are complete |
+| Video demonstration script | 🟡 In progress | Exercise 1 segment written (OBS, readability setup). Not yet recorded |
 
 ---
 
