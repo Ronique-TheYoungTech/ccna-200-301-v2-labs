@@ -25,6 +25,8 @@ Show the difference between an operational interface and an administratively dis
 | PC0 | FastEthernet0 | Switch Fa0/1 | Copper straight-through |
 | Switch (Cisco 2960) | FastEthernet0/1 | PC0 Fa0 | Copper straight-through |
 
+**Observed (re-run, 2026-12-10):** topology screenshot [`ex01-01-topology-switch-port-amber.png`](evidence/exercise-01-interface-states/screenshots/ex01-01-topology-switch-port-amber.png) shows PC0 (PC-PT) linked to **Switch1, model 2960-24TT**, by a solid black line, which is consistent with copper straight-through. The PC end shows a green link indicator; the switch Fa0/1 end shows **amber**. In Packet Tracer, amber on a switch port typically means the link is physically up but spanning tree has not yet reached the forwarding state (listening/learning, about 30 s without PortFast). The screenshot does not include the Windows taskbar clock; the 19:24:30 shown is Packet Tracer's own clock and does not match the operator's local time, so it is not used as a timestamp.
+
 A straight-through cable is the correct type for a host-to-switch link (unlike devices: the PC transmits on pins 1/2 and the switch receives on 1/2).
 
 ### Environment
